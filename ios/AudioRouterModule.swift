@@ -1,48 +1,28 @@
 import ExpoModulesCore
+import AVFoundation
 
+/**
+ * Empty implementation of AudioRouter for iOS.
+ * This module does nothing but provides the required interface.
+ */
 public class AudioRouterModule: Module {
-  // Each module class must implement the definition function. The definition consists of components
-  // that describes the module's functionality and behavior.
-  // See https://docs.expo.dev/modules/module-api for more details about available components.
-  public func definition() -> ModuleDefinition {
-    // Sets the name of the module that JavaScript code will use to refer to the module. Takes a string as an argument.
-    // Can be inferred from module's class name, but it's recommended to set it explicitly for clarity.
-    // The module will be accessible from `requireNativeModule('AudioRouter')` in JavaScript.
-    Name("AudioRouter")
-
-    // Defines constant property on the module.
-    Constant("PI") {
-      Double.pi
-    }
-
-    // Defines event names that the module can send to JavaScript.
-    Events("onChange")
-
-    // Defines a JavaScript synchronous function that runs the native code on the JavaScript thread.
-    Function("hello") {
-      return "Hello world! 👋"
-    }
-
-    // Defines a JavaScript function that always returns a Promise and whose native code
-    // is by default dispatched on the different thread than the JavaScript runtime runs on.
-    AsyncFunction("setValueAsync") { (value: String) in
-      // Send an event to JavaScript.
-      self.sendEvent("onChange", [
-        "value": value
-      ])
-    }
-
-    // Enables the module to be used as a native view. Definition components that are accepted as part of the
-    // view definition: Prop, Events.
-    View(AudioRouterView.self) {
-      // Defines a setter for the `url` prop.
-      Prop("url") { (view: AudioRouterView, url: URL) in
-        if view.webView.url != url {
-          view.webView.load(URLRequest(url: url))
+    // Audio mode constants
+    static let DEFAULT = 0
+    static let AUDIO_CALL = 1
+    static let VIDEO_CALL = 2
+    
+    public func definition() -> ModuleDefinition {
+        Name("AudioRouter")
+        
+        Constants([
+            "DEFAULT": Self.DEFAULT,
+            "AUDIO_CALL": Self.AUDIO_CALL,
+            "VIDEO_CALL": Self.VIDEO_CALL
+        ])
+        
+        AsyncFunction("setMode") { (mode: Int, promise: Promise) in
+            // Empty implementation - do nothing
+            promise.resolve(nil)
         }
-      }
-
-      Events("onLoad")
     }
-  }
 }

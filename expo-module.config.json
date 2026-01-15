@@ -1,9 +1,9 @@
 {
-  "platforms": ["apple", "android", "web"],
-  "apple": {
+  "platforms": ["android", "ios"],
+  "ios": {
     "modules": ["AudioRouterModule"]
   },
   "android": {
-    "modules": ["expo.modules.audiorouter.AudioRouterModule"]
+    "modules": ["com.linshi.ypxt.AudioRouterModule"]
   }
 }
